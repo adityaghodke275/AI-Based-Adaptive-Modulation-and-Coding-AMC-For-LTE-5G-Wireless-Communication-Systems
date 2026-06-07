@@ -1,0 +1,42 @@
+=========================================================
+  SNR-MCS Dataset Description
+  AI-Based AMC for LTE/5G Project
+=========================================================
+
+FILE: snr_mcs_dataset.csv
+
+COLUMNS
+-------
+snr_db          : Noisy SNR value (dB) — input feature for ANN model
+snr_clean_db    : Clean/true SNR value (dB) — reference only
+mcs_index       : Integer class label (0–3)
+mcs_label       : Human-readable modulation scheme
+bits_per_symbol : Spectral efficiency (bits per modulated symbol)
+
+GENERATION PARAMETERS
+---------------------
+Samples         : 5000
+SNR Range       : 0.0 to 25.0 dB (uniform distribution)
+Estimation Noise: Gaussian, std = 0.5 dB (simulates real channel estimation)
+Random Seed     : 42 (for reproducibility)
+
+MCS CLASS LABELS (LTE/5G Standard)
+------------------------------------
+Index 0 → QPSK     →  0 –  5 dB  → 2 bits/symbol
+Index 1 → 16-QAM   →  5 – 10 dB  → 4 bits/symbol
+Index 2 → 64-QAM   → 10 – 18 dB  → 6 bits/symbol
+Index 3 → 256-QAM  →     > 18 dB → 8 bits/symbol
+
+USAGE
+-----
+This dataset is used to train the ANN model in:
+    3_AI_Model_Python/train_ann_model.py
+
+HOW TO REGENERATE
+-----------------
+    cd 2_Dataset/
+    python generate_dataset.py
+
+REFERENCES
+----------
+Thresholds based on 3GPP TS 36.213 (LTE) and 3GPP TS 38.214 (5G NR)

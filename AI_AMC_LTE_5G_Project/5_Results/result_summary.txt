@@ -1,0 +1,10 @@
+AI-Based AMC vs Traditional AMC – Result Summary
+====================================================
+
+Average BER  – AI AMC        : 0.084770
+Average BER  – Traditional   : 0.084770
+BER Improvement              : 0.0%
+
+Avg Throughput – AI AMC      : 4.9204 bits/sym
+Avg Throughput – Traditional : 4.9204 bits/sym
+Throughput Gain              : 0.0%
